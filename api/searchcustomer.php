@@ -5,6 +5,7 @@ header('Content-Type: application/json; charset=utf-8');
 $role = $_SESSION['role'];
 $user_id = (int)$_SESSION['user_id'];
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $keyword = trim($_GET['keyword'] ?? '');
 

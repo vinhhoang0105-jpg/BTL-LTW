@@ -5,11 +5,12 @@ include 'layout/header.php';
 include 'layout/sidebar.php';
 
 $ket_noi = mysqli_connect('localhost','root','','ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 $ds_khachhang = mysqli_query($ket_noi, "SELECT id, name, phone FROM khachhang");
 $ds_nhanvien = mysqli_query($ket_noi, "SELECT id, name FROM nguoidung");
 ?>
 
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="assets/vendor/sortablejs/Sortable.min.js"></script>
 
 <div class="page-wrapper">
 
@@ -30,7 +31,7 @@ $ds_nhanvien = mysqli_query($ket_noi, "SELECT id, name FROM nguoidung");
 
     <div class="row g-3">
 
-        <div class="col-md-3">
+        <div class="col-xl-3 col-md-6">
             <div class="kanban-column-card kanban-col-new">
                 <div class="kanban-column-header">
                     <div class="kanban-column-title">
@@ -42,7 +43,7 @@ $ds_nhanvien = mysqli_query($ket_noi, "SELECT id, name FROM nguoidung");
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-xl-3 col-md-6">
             <div class="kanban-column-card kanban-col-negotiating">
                 <div class="kanban-column-header">
                     <div class="kanban-column-title">
@@ -54,7 +55,7 @@ $ds_nhanvien = mysqli_query($ket_noi, "SELECT id, name FROM nguoidung");
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-xl-3 col-md-6">
             <div class="kanban-column-card kanban-col-won">
                 <div class="kanban-column-header">
                     <div class="kanban-column-title">
@@ -66,7 +67,7 @@ $ds_nhanvien = mysqli_query($ket_noi, "SELECT id, name FROM nguoidung");
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-xl-3 col-md-6">
             <div class="kanban-column-card kanban-col-lost">
                 <div class="kanban-column-header">
                     <div class="kanban-column-title">

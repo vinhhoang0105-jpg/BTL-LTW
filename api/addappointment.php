@@ -12,6 +12,7 @@ if (!$ket_noi) {
     echo "Lỗi kết nối database: " . mysqli_connect_error();
     exit;
 }
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $customer_id = isset($_POST['customer_id']) ? (int)$_POST['customer_id'] : 0;
 $assigned_to = (int)$_SESSION['user_id'];

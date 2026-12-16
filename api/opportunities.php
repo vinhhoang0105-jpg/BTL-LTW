@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 header('Content-Type: text/html; charset=utf-8');
 $db = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($db, 'utf8mb4');
 
 $role   = $_SESSION['role'];
 $uid    = (int)$_SESSION['user_id'];

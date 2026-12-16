@@ -3,6 +3,7 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $email = $_POST['email'];
 $password = $_POST['password'];

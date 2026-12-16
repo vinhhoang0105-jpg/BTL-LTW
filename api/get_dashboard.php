@@ -9,6 +9,7 @@ if (!$ket_noi) {
     echo json_encode(['error' => 'Database connection failed']);
     exit;
 }
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'staff';
 $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;

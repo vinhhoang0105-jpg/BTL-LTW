@@ -16,6 +16,7 @@ if ($id <= 0) {
 }
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 // Nhân viên chỉ được xóa lịch hẹn do chính mình tạo/phụ trách
 $where = $role === 'admin' ? "id = $id" : "id = $id AND assigned_to = $user_id";

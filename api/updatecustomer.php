@@ -11,6 +11,7 @@ $user_id = (int)$_SESSION['user_id'];
 $id      = (int)$_POST['id'];
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 if ($role !== 'admin') {
     $check = mysqli_query($ket_noi,

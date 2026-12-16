@@ -20,7 +20,7 @@ $avatar_text = mb_substr($user_name, 0, 1, 'UTF-8');
         <div class="sidebar-brand-icon">
             <i class="bi bi-people-fill"></i>
         </div>
-        <span class="sidebar-brand-name">Quản lí khách hàng</span>
+        <span class="sidebar-brand-name">Quản lý khách hàng</span>
     </div>
 
     <div class="sidebar-user">
@@ -49,7 +49,7 @@ $avatar_text = mb_substr($user_name, 0, 1, 'UTF-8');
 
         <?php if ($user_role === 'admin'): ?>
             <a href="manager.php" class="sidebar-item <?= ($activePage == 'users') ? 'active' : '' ?>">
-                <i class="bi bi-gear"></i> Quản lí nhân sự
+                <i class="bi bi-gear"></i> Quản lý nhân sự
             </a>
         <?php endif; ?>
     </nav>

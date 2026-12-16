@@ -13,6 +13,7 @@ if (!$ket_noi) {
     echo json_encode([]);
     exit;
 }
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $sql = "SELECT l.*, k.name AS customer_name, k.phone AS customer_phone
         FROM lichhen l

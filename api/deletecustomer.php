@@ -11,6 +11,7 @@ $user_id = (int)$_SESSION['user_id'];
 $id      = (int)$_POST['id'];
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 // Nhân viên chỉ được xóa KH mà mình được phân công
 if ($role !== 'admin') {

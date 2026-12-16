@@ -17,6 +17,7 @@ include 'layout/header.php';
 include 'layout/sidebar.php';
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 $sql = "SELECT id, name, email, role, created_at FROM nguoidung ORDER BY id ASC";
 $ket_qua = mysqli_query($ket_noi, $sql);

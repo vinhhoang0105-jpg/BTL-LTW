@@ -7,6 +7,7 @@ include 'layout/sidebar.php';
 $role = $_SESSION['role'];
 $user_id = (int)$_SESSION['user_id'];
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 if ($role === 'admin') {
     $sql = "SELECT *
@@ -60,7 +61,8 @@ $total_records = mysqli_num_rows($ket_qua);
     </form>
 
     <div class="content-card">
-        <table class="table align-middle mb-0 text-center" id="tableKhachHang">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0 text-center" id="tableKhachHang">
             <thead>
                 <tr>
                     <th>#</th>
@@ -100,7 +102,8 @@ $total_records = mysqli_num_rows($ket_qua);
                     </tr>
                 <?php } ?>
             </tbody>
-        </table>
+            </table>
+        </div>
     </div>
 </div>
 
@@ -251,7 +254,7 @@ $total_records = mysqli_num_rows($ket_qua);
                                 <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-appointment" type="button">Lịch hẹn (${d.lichhen ? d.lichhen.length : 0})</button>
                             </li>
                             <li class="nav-item">
-                                <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-opportunity" type="button">CƠ hội bán hàng (${d.cohoi ? d.cohoi.length : 0})</button>
+                                <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tab-opportunity" type="button">Cơ hội bán hàng (${d.cohoi ? d.cohoi.length : 0})</button>
                             </li>
                         </ul>
 
@@ -477,12 +480,12 @@ $total_records = mysqli_num_rows($ket_qua);
                         $('#formAddCustomer')[0].reset();
                         location.reload();
                     } else {
-                        $("#result_modal").html('<div class="alert alert-danger py-2 mb-0" class="alert-modal">' + res + '</div>');
+                        $("#result_modal").html('<div class="alert alert-danger py-2 mb-0 alert-modal">' + res + '</div>');
                         btnSubmit.prop('disabled', false).html(originalText);
                     }
                 },
                 error: function() {
-                    $("#result_modal").html('<div class="alert alert-danger py-2 mb-0" class="alert-modal">Lỗi kết nối máy chủ! Vui lòng thử lại.</div>');
+                    $("#result_modal").html('<div class="alert alert-danger py-2 mb-0 alert-modal">Lỗi kết nối máy chủ! Vui lòng thử lại.</div>');
                     btnSubmit.prop('disabled', false).html(originalText);
                 }
             });
@@ -623,12 +626,12 @@ $total_records = mysqli_num_rows($ket_qua);
                         $('#modalSuaKhachHang').modal('hide');
                         location.reload();
                     } else {
-                        $("#result_modal_edit").html('<div class="alert alert-danger py-2 mb-0" class="alert-modal">' + res + '</div>');
+                        $("#result_modal_edit").html('<div class="alert alert-danger py-2 mb-0 alert-modal">' + res + '</div>');
                         btnSubmit.prop('disabled', false).html(originalText);
                     }
                 },
                 error: function() {
-                    $("#result_modal_edit").html('<div class="alert alert-danger py-2 mb-0" class="alert-modal">Lỗi kết nối đến server!</div>');
+                    $("#result_modal_edit").html('<div class="alert alert-danger py-2 mb-0 alert-modal">Lỗi kết nối đến server!</div>');
                     btnSubmit.prop('disabled', false).html(originalText);
                 }
             });

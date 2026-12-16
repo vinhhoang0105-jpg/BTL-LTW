@@ -13,6 +13,7 @@ $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
 $danh_sach_kh = [];
 if ($ket_noi) {
+    mysqli_set_charset($ket_noi, 'utf8mb4');
     if ($role === 'admin') {
 
         $sql_kh = "SELECT id, name, phone FROM khachhang ORDER BY name ASC";
@@ -35,9 +36,9 @@ if ($ket_noi) {
 }
 ?>
 
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+<script src="assets/vendor/fullcalendar/index.global.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/locales-all.global.min.js"></script>
+<script src="assets/vendor/fullcalendar/locales-all.global.min.js"></script>
 
 <div class="page-wrapper appointment-page">
 

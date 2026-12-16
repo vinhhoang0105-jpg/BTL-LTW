@@ -5,7 +5,7 @@ include 'layout/header.php';
 include 'layout/sidebar.php';
 ?>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/vendor/chartjs/chart.umd.min.js"></script>
 
 <div class="page-wrapper">
 

@@ -10,6 +10,7 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'staff';
 $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;
 
 $ket_noi = mysqli_connect('localhost', 'root', '', 'ltw');
+mysqli_set_charset($ket_noi, 'utf8mb4');
 
 if ($role !== 'admin') {
     $check_sql = "SELECT k.id
